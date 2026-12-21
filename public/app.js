@@ -137,7 +137,7 @@ function login() {
   rev++;
   me = null;
   modal.close();
-  root.innerHTML = `<div class="signin"><form data-form="login" class="panel">${brand()}<h1>Welcome back</h1><p>Sign in to manage your poultry farm.</p>${input("Username", "username", "text", "", 'required autocomplete="username"')}${input("Password", "password", "password", "", 'required autocomplete="current-password"')}<div class="error" role="alert"></div><button class="primary">Sign in ${icon("arrow-right")}</button>${demo ? btn("switch", "Open demo dashboard") : ""}</form></div>`;
+  root.innerHTML = `<div class="signin"><form data-form="login" class="panel">${brand()}<h1>Welcome back</h1><p>Sign in to manage your poultry farm.</p>${input("Username", "username", "text", "", 'required autocomplete="username"')}${input("Password", "password", "password", "", 'required autocomplete="current-password"')}<div class="error" role="alert"></div><button class="primary">Sign in ${icon("arrow-right")}</button>${demo ? btn("switch", "Open demo dashboard") : ""}${copyright}</form></div>`;
 }
 async function init() {
   try {
@@ -267,7 +267,7 @@ function render() {
  ${btn("profile", avatar(me.name) + `<span class="who">${esc(me.name)}<em>${admin() ? "Administrator" : "Employee"}</em></span>` + icon("chevron-down", 16), "profile")}</div></header>
  <main><div class="title"><div><h1>${title}</h1>${page === "overview" ? `<p>${admin() ? "Monitor your farm’s inventory and daily activities." : "Record daily activities and check stock levels."}</p>` : ""}</div><div class="actions">${action}</div></div>
  ${page === "overview" ? overview(last) : page === "inventory" ? cards(last) + stockTable(last) : page === "log" ? logPage() : page === "usage" ? usage() : page === "reports" ? reports() : page === "employees" ? employees() : settings()}
- </main></div></div>`;
+ ${copyright}</main></div></div>`;
   localChart();
 }
 function cards(last) {
