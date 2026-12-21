@@ -48,6 +48,8 @@ const clock = (t) =>
     timeZone: "Asia/Dhaka",
   });
 const demo = !!window.demoAPI;
+const copyright =
+  '<p style="text-align:center;font-size:12px;opacity:.7">© 2026 Soikot. All rights reserved.</p>';
 let me,
   farm,
   today,
